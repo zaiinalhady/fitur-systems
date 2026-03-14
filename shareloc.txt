@@ -1,0 +1,22 @@
+CMD:shareloc
+{
+ new targetid, Float:x, Float:y, Float:z;
+
+ if(sscanf(params, "u", targetid))
+ {
+     return SCM(playerid, COLOR_SYNTAX, "Gunakan /shareloc [playerid]");
+ }
+ if(!isPlayerConnected(targetid))
+{
+    return SCM(playerid, COLOR_SYNTAX, "Pemain yang ditentukan terputus.");
+ {
+
+   GetPlayerPos(playerid, x, y, z);
+
+   SetPlayerCheckPoint(targetid, x, y, z, 5.0);
+
+   SM(playerid, COLOR_LIME, "[GPS] Anda Telah Membagikan Lokasinya Ke %s", GetPlayerName(targetid));
+   
+   SM(targetid, COLOR_LIME, "[GPS] %s Telah Membagikan Lokasinya Ke Anda", GetPlayerName(playerid));
+ return 1;
+ }
